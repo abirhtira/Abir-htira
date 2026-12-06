@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-12-06T11:40:21.562810+00:00",
+  "dataset_type": "real",
+  "dataset_name": "NSL-KDD benchmark (official split)",
+  "dataset_source": "https://github.com/Jehuty4949/NSL_KDD/tree/27bbbdf5c5cccf9970b8b6037a0f19dc09c5a0a9",
+  "dataset_note": "NSL-KDD is a historical intrusion-detection benchmark based on simulated network activity, not a capture of current live network traffic.",
+  "label_column": "label",
+  "split_method": "provided train/test files",
+  "epochs": 5,
+  "timesteps": 1,
+  "rows": 148516,
+  "training_samples": 125973,
+  "test_samples": 22543,
+  "latency_samples": 1000
+}

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+
+data/*
+!data/.gitkeep
+models/*
+!models/.gitkeep
+results/*
+!results/.gitkeep
+!results/results.csv
+!results/run_info.json
+!results/tradeoff.png

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Interactive results dashboard for the TinyML network attack detection experiment."
+    />
+    <title>TinyML Attack Detection | Results Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css" />
+    <script src="dashboard.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="../../" aria-label="Back to Abir Htira portfolio">
+          <span class="brand-mark">A</span>
+          <span>Abir Htira <span class="brand-divider">/</span> TinyML</span>
+        </a>
+        <a class="back-link" href="../../">Back to portfolio <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">Machine learning · Network defense · Edge inference</p>
+        <h1>Attack Detection<br /><span>Results Dashboard</span></h1>
+        <p class="lede">
+          Compare the Random Forest baseline with a Keras LSTM and its compressed
+          TensorFlow Lite variants.
+        </p>
+        <div id="dataset-notice" class="notice" role="status" hidden></div>
+      </section>
+
+      <section class="summary-grid" aria-label="Experiment highlights">
+        <article class="summary-card">
+          <span class="summary-label">Best F1 score</span>
+          <strong id="best-f1">—</strong>
+          <span id="best-f1-model" class="summary-detail">Waiting for results</span>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Smallest TFLite model</span>
+          <strong id="smallest-model">—</strong>
+          <span id="smallest-model-name" class="summary-detail">Waiting for results</span>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Latest experiment</span>
+          <strong id="run-date">—</strong>
+          <span id="dataset-name" class="summary-detail">Loading run metadata</span>
+        </article>
+      </section>
+
+      <section class="panel chart-panel" aria-labelledby="chart-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Model comparison</p>
+            <h2 id="chart-title">Performance by model</h2>
+          </div>
+          <label class="metric-control" for="metric-select">
+            Compare
+            <select id="metric-select">
+              <option value="f1">F1 score</option>
+              <option value="accuracy">Accuracy</option>
+              <option value="model_size_kb">Model size (KB)</option>
+              <option value="inference_mean_ms">Mean latency (ms)</option>
+              <option value="inference_p99_ms">P99 latency (ms)</option>
+            </select>
+          </label>
+        </div>
+        <div id="chart" class="bar-chart" aria-live="polite">
+          <p class="loading">Loading experiment results…</p>
+        </div>
+      </section>
+
+      <section class="panel table-panel" aria-labelledby="table-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Measured metrics</p>
+            <h2 id="table-title">Full results</h2>
+          </div>
+          <button id="refresh-button" class="refresh-button" type="button">Refresh data</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">Accuracy</th>
+                <th scope="col">Precision</th>
+                <th scope="col">Recall</th>
+                <th scope="col">F1</th>
+                <th scope="col">FPR</th>
+                <th scope="col">Size (KB)</th>
+                <th scope="col">Mean (ms)</th>
+                <th scope="col">P99 (ms)</th>
+              </tr>
+            </thead>
+            <tbody id="results-body">
+              <tr><td class="loading" colspan="9">Loading experiment results…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="last-updated" class="last-updated"></p>
+      </section>
+
+      <footer>
+        <p>Results are loaded from <code>results/results.csv</code> in this repository.</p>
+        <p>Latency depends on the machine and runtime. Synthetic smoke-test results are not real-world evidence.</p>
+      </footer>
+    </main>
+  </body>
+</html>
